@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menu Hambúrguer com Conteúdo</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    height: 100vh;
+    margin: 0;
+    background: #f2f2f2;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    background: #222;
+    color: white;
+    width: 70px;
+    transition: width 0.3s;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100px;         /* altura total da tela */
+    overflow-y: auto;      /* scroll vertical quando o conteúdo ultrapassar o tamanho */
+  }
+
+
+  .sidebar.open {
+    width: 220px;
+  }
+
+  /* Imagem/logo no menu */
+  .menu-image {
+    width: 50px;
+    height: 50px;
+    margin: 15px 0;
+    border-radius: 8px;
+    background: #555 url('https://via.placeholder.com/50') center/cover no-repeat;
+  }
+
+  /* Botão hamburguer */
+  .menu-toggle {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+
+  /* Botões do menu */
+  .menu-btn {
+    background: #333;
+    border: none;
+    color: white;
+    width: 100%;
+    text-align: left;
+    padding: 12px 16px;
+    cursor: pointer;
+    display: none;
+  }
+
+  .sidebar.open .menu-btn {
+    display: block;
+  }
+
+  .menu-btn:hover {
+    background: #444;
+  }
+
+  /* Área de conteúdo */
+  .content {
+    flex: 1;
+    padding: 30px;
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  .visible {
+    display: block;
+  }
+</style>
+</head>
+<body>
+
+  <div class="sidebar" id="sidebar">
+    <button class="menu-toggle" id="menuToggle">☰</button>
+    <div class="menu-image"></div>
+
+    <button class="menu-btn" data-content="content1">Botão 1</button>
+    <button class="menu-btn" data-content="content2">Botão 2</button>
+    <button class="menu-btn" data-content="content3">Botão 3</button>
+    <button class="menu-btn" data-content="content4">Botão 4</button>
+    <button class="menu-btn" data-content="content5">Botão 4</button>
+    <button class="menu-btn" data-content="content6">Botão 4</button>
+    <button class="menu-btn" data-content="content7">Botão 4</button>
+    <button class="menu-btn" data-content="content8">Botão 4</button>
+  </div>
+
+  <div class="content">
+    <div id="content1" class="hidden">
+        <div>
+            <p>🟢 Conteúdo do botão 1</p>
+            <p>🟢 Conteúdo do botão 1</p>
+            <p>🟢 Conteúdo do botão 1</p>
+            <p>🟢 Conteúdo do botão 1</p>
+            <p>🟢 Conteúdo do botão 1</p>
+            <p>🟢 Conteúdo do botão 1</p>
+            <p>🟢 Conteúdo do botão 1</p>
+            <p>🟢 Conteúdo do botão 1</p>
+        </div>
+        <div>
+            <p>🟢 Conteúdo do botão 1</p>
+            <p>🟢 Conteúdo do botão 1</p>
+            <p>🟢 Conteúdo do botão 1</p>
+            <p>🟢 Conteúdo do botão 1</p>
+            <p>🟢 Conteúdo do botão 1</p>
+            <p>🟢 Conteúdo do botão 1</p>
+            <p>🟢 Conteúdo do botão 1</p>
+            <p>🟢 Conteúdo do botão 1</p>
+        </div>
+        <div>
+            <p>🟢 Conteúdo do botão 1</p>
+            <p>🟢 Conteúdo do botão 1</p>
+            <p>🟢 Conteúdo do botão 1</p>
+            <p>🟢 Conteúdo do botão 1</p>
+            <p>🟢 Conteúdo do botão 1</p>
+            <p>🟢 Conteúdo do botão 1</p>
+            <p>🟢 Conteúdo do botão 1</p>
+            <p>🟢 Conteúdo do botão 1</p>
+        </div>
+    </div>
+    <div id="content2" class="hidden">🟣 Conteúdo do botão 2</div>
+    <div id="content3" class="hidden">🟡 Conteúdo do botão 3</div>
+    <div id="content4" class="hidden">🔵 Conteúdo do botão 4</div>
+    <div id="content5" class="hidden">🔵 Conteúdo do botão 4</div>
+    <div id="content6" class="hidden">🔵 Conteúdo do botão 4</div>
+    <div id="content7" class="hidden">🔵 Conteúdo do botão 4</div>
+    <div id="content8" class="hidden">🔵 Conteúdo do botão 4</div>
+  </div>
+
+<script>
+  const sidebar = document.getElementById('sidebar');
+  const toggle = document.getElementById('menuToggle');
+  const buttons = document.querySelectorAll('.menu-btn');
+  const contents = document.querySelectorAll('.content > div');
+
+  // Abre/fecha o menu
+  toggle.addEventListener('click', () => {
+    sidebar.classList.toggle('open');
+  });
+
+  // Mostra o conteúdo correspondente
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.content;
+
+      contents.forEach(c => c.classList.add('hidden'));
+      document.getElementById(target).classList.remove('hidden');
+    });
+  });
+</script>
+
+</body>
+</html>
