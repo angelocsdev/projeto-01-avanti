@@ -164,17 +164,6 @@ nav {
     margin: 0 10px 0 2px;
 }
 
-.todas-as-categorias {
-    display: flex;
-    flex-direction: row;
-    width: 1950px;
-
-}
-
-
-
-
-
 .categoria {
     display: none;
     justify-content: space-between;
@@ -185,12 +174,6 @@ nav {
     background-color: white;
     top: 100%;
     padding: 22px 22px 10px 22px;
-}
-
-.todas-as-categorias {
-    display: block;
-    position: absolute;
-    top: 100%;
 }
 
 .categoria li {
@@ -284,8 +267,47 @@ nav {
     background-color: white;
     cursor: pointer;
 }
+.departamentos-list {
+    display: flex;
+    gap: 50px;
+    align-items: center;
+}
 
 
+.departamentos-dropdown,
+#departamentos {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 1259px;
+    padding: 0 2px;
+    box-sizing: border-box;
+    z-index: 20;
+}
+
+/* cada dropdown */
+#departamentos .categoria,
+.departamentos-dropdown .categoria {
+    display: none;
+    justify-content: space-between;
+    margin: 12px auto 0 auto;
+    width: 100%;
+    background-color: white;
+    box-sizing: border-box;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+/* garante que .categorias mantenha espaço entre menu e lista */
+.categorias {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* space-between solicitado */
+    gap: 12px;
+    padding: 8px 0;
+    position: relative;
+}
 
 main {
     width: 100%;
