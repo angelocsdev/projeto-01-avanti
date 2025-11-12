@@ -11,7 +11,7 @@ const swiper = new Swiper('.swiper', {
     clickable: true,
   },
   breakpoints: {
-    480: { slidesPerView: 2, spaceBetween: 12 },
+    300: { slidesPerView: 2, spaceBetween: 12 },
     818: { slidesPerView: 3, spaceBetween: 12 },
     1064: { slidesPerView: 4, spaceBetween: 15 },
     1259: { slidesPerView: 5, spaceBetween: 15 },

@@ -84,6 +84,10 @@ nav {
     flex: 1;
 }
 
+.input-2 {
+    display: none !important;
+}
+
 #input-navbar {
     margin-left: 10px;  
     flex: 1;
@@ -309,6 +313,13 @@ nav {
     position: relative;
 }
 
+#menu-hamburguer-mobile {
+    display: none;
+}
+
+
+
+
 main {
     width: 100%;
     display: flex;
@@ -349,8 +360,9 @@ main {
 }
 
 .super {
+    display: flex;
     font-family: "Nunito", sans-serif;
-    font-size: 100px;
+    font-size: 48px;
 }
 
 .super-h2 {
@@ -595,7 +607,8 @@ p.texto-riscado {
     height: 660px;
     margin: 45px 0;
     background-image: url("../images/desktop/image.png");
-    background-size: cover;
+    background-size: auto;
+    background-repeat: no-repeat;
 
 
     display: flex;
@@ -701,6 +714,11 @@ footer {
     padding: 65px 0;
     justify-content: space-between;
 }
+
+.container-contacts-mobile {
+    display: none;
+}
+
 .container-contacts h4 {
     margin-bottom: 12px;
 }
@@ -735,4 +753,292 @@ footer {
     font-size: 12px;
     padding: 50px;
     gap: 40px;
+}
+
+/* ---------------- Media Queries ---------------- */
+
+@media (max-width: 1300px) {
+  /* faz o nav virar um container flex principal */
+  nav {
+    max-width: 390px !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  /* esconde a lista de categorias e o texto */
+  .departamentos-list,
+  .text-cat {
+    display: none !important;
+  }
+
+  /* esconde o input desktop */
+  .input-1 {
+    display: none !important;
+  }
+
+  /* input mobile aparece abaixo de tudo */
+  .input-2 {
+    display: flex !important;
+    order: 4;
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  /* esconde o bloco de cliente (mantém só o carrinho) */
+  .cliente {
+    display: none !important;
+  }
+
+  /* garante que esses 3 fiquem lado a lado */
+  .categorias,
+  .avanti,
+  .cliente-carrinho {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* remove margens e alinhamentos que possam quebrar */
+  .avanti {
+    display: flex !important;
+    margin: 0 !important;
+    gap: 0 !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  /* define a ordem dos elementos */
+  .categorias {
+    order: 1;
+  }
+
+  .avanti {
+    order: 2;
+  }
+
+  .avanti-input {
+    display: flex  !important;
+  
+    justify-content: center !important;
+  }
+
+  .cliente-carrinho {
+    order: 3;
+  }
+
+  /* garante que o ícone de carrinho não desalinhe */
+  .carrinho {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #menu-hamburguer-desktop {
+    display: none !important;
+  }
+
+  #menu-hamburguer-mobile {
+    display: flex !important;
+  }
+
+  #menu-hamburguer-mobile span {
+    background-color: white;
+  }
+
+  main {
+    margin-top: 215px !important;
+  }
+
+  #super-sale {
+    min-height: 100px;
+    padding: 30px 0;
+  }
+
+  #super-sale img {
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    right: 220px;
+  }
+
+  #slogan {
+    position: relative;
+    width: 100px;
+    gap: 10px;
+    left: 65px;
+  }
+
+  .super {
+    display: flex !important;
+    flex-direction: column !important;
+    font-size: 20px !important;
+  }
+
+  .super-h2 {
+    text-align: center;
+    font-size: 12px !important;
+    letter-spacing: 4px !important;
+    flex-wrap: wrap;
+  }
+
+  .super-50 {
+    font-size: 30px !important;
+  }
+
+  #caneca {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .caneca-img {
+    max-width: 390px;
+    max-height: 450px;
+  }
+
+  #caneca img {
+    max-width: 350px;
+  }
+
+  #caneca .texto {
+    max-width: 380px
+  }
+
+  .lancamento-2 {
+    display: none !important;
+  }
+
+  .cabecalho {
+    display: flex;
+    align-items: center;
+    max-width: 380px;
+    width: 100%;
+  }
+
+  #container-local {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 30px;
+    margin-top: 210px;
+    margin-bottom: 50px;
+  }
+
+  #banner {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 50px;
+    padding-top: 30px;
+    
+  }
+
+  .locals {
+    order: 2;    
+  }
+
+  #banner img {
+    max-width: 370px;
+    order: 1;
+  }
+
+  .locals {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .locals h2 {
+    font-size: 24px !important;
+  }
+
+  .local {
+    display: flex;
+    width: 370px !important;
+  }
+
+  .local img {
+    order: 1;
+    width: 70px !important;
+  }
+
+  .local p {
+    order: 2;
+    font-size: 16px !important;
+  }
+
+  #banner-disponibilidade {
+    margin: 200px 0 70px 0;
+    background-image: url("../images/mobile/quarto\ banner.png");
+    background-size: cover;
+  }
+
+  #banner-disponibilidade p {
+    font-size: 20px !important;
+    padding: 20px !important;
+  }
+
+  #newsletter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .newsletter-form {
+    display: flex !important;
+    flex-direction: column;
+    width: 330px;
+    height: 280px;
+    gap: 15px;
+    align-items: center;
+  }
+
+  .newsletter-form button {
+    width: 275px;
+    padding: 15px 0;
+  }
+  .container-contacts {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; 
+  }
+  .container-contacts > .institucional, .central-de-ajuda, .atendimento{
+    display: none;
+  }
+
+  .container-contacts-mobile {
+    display: flex;
+    flex-direction: column;
+    align-items: left;
+    justify-content: center;
+    gap: 30px;
+    width: 100%;
+  }
+
+  .items {
+    width: 100%;
+    height: 10px;
+    border-top:#000 1px solid;
+    padding: 20px 15px 10px 15px;
+  }
+
+  .items-btn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .pagamento {
+    margin-top: 70px;
+    width: 360px;
+    content: url("/images/mobile/Grupo 17899.svg");
+  }
+
+  span.texto-deletado {
+    display: none;
+  }
+
+  .footer-white p::after {
+    content: ".";
+  }
+
 }
